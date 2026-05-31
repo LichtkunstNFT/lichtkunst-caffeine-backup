@@ -1,0 +1,98 @@
+type Value = 
+ variant {
+   Array: vec Value;
+   Blob: blob;
+   Bool: bool;
+   Int: int;
+   Map: vec record {
+              text;
+              Value;
+            };
+   Nat: nat;
+   Text: text;
+ };
+type TransferResult = 
+ variant {
+   Err: TransferError;
+   Ok: nat;
+ };
+type TransferError = 
+ variant {
+   CreatedInFuture: record {ledger_time: nat64;};
+   Duplicate: record {duplicate_of: nat;};
+   GenericError: record {
+                   error_code: nat;
+                   message: text;
+                 };
+   InvalidRecipient;
+   NonExistingTokenId;
+   TooOld;
+   Unauthorized;
+ };
+type TransferArg = 
+ record {
+   created_at_time: opt nat64;
+   from_subaccount: opt blob;
+   memo: opt blob;
+   to: Account;
+   token_id: nat;
+ };
+type NFTMetadata = 
+ record {
+   attributes: vec record {
+                     text;
+                     text;
+                   };
+   categories: vec nat;
+   description: text;
+   imageUrl: text;
+   name: text;
+ };
+type Category = 
+ record {
+   description: text;
+   id: nat;
+   name: text;
+   order: nat;
+ };
+type Account = 
+ record {
+   owner: principal;
+   subaccount: opt blob;
+ };
+service : {
+  addCategory: (name: text, description: text) -> (nat);
+  assignCategories: (tokenId: nat, categoryIds: vec nat) -> (bool);
+  clearAllNFTs: () -> (variant {
+                         err: text;
+                         ok: text;
+                       });
+  deleteCategory: (id: nat) -> (bool);
+  deleteSubscriber: (email: text) -> ();
+  getCategories: () -> (vec Category) query;
+  getNFTsByCategory: (categoryId: nat) -> (vec nat) query;
+  getSubscribers: () -> (vec text) query;
+  icrc7_balance_of: (accounts: vec Account) -> (vec nat) query;
+  icrc7_collection_metadata: () -> (vec record {
+                                          text;
+                                          Value;
+                                        }) query;
+  icrc7_name: () -> (text) query;
+  icrc7_owner_of: (tokenIds: vec nat) -> (vec opt Account) query;
+  icrc7_symbol: () -> (text) query;
+  icrc7_token_metadata: (tokenIds: vec nat) ->
+   (vec opt vec record {
+                  text;
+                  Value;
+                }) query;
+  icrc7_tokens: (prev: opt nat, take: opt nat) -> (vec nat) query;
+  icrc7_tokens_of: (account: Account, prev: opt nat, take: opt nat) ->
+   (vec nat) query;
+  icrc7_total_supply: () -> (nat) query;
+  icrc7_transfer: (args: vec TransferArg) -> (vec opt TransferResult);
+  isAdmin: () -> (bool) query;
+  mint: (to: Account, metadata: NFTMetadata) -> (nat);
+  subscribeEmail: (email: text) -> (text);
+  updateCategory: (id: nat, newName: text, newDescription: text) -> (bool);
+  updateCategoryOrder: (orderedIds: vec nat) -> (bool);
+}

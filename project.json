@@ -1,0 +1,24 @@
+{
+  "overview": "A light art NFT gallery for artist Istvan Seidel (Lichtkünstler), featuring ICRC-7 compliant NFTs on the Internet Computer blockchain. The gallery showcases ephemeral light art phenomena as unique digital tokens, with a minimal, artist-focused design and full admin controls for minting and managing NFT collections.",
+  "features": [
+    "ICRC-7 compliant NFT minting and transfer on ICP blockchain",
+    "Gallery with collections and NFT detail pages",
+    "Admin area restricted to authorized principal IDs",
+    "Newsletter/email collection with admin export",
+    "Artist biography with Goethe, Schopenhauer, Walter Russell, Otto Piene influences",
+    "Contact form for art/NFT inquiries",
+    "SEO optimization with structured data, sitemap, and Google verification",
+    "Fraunces font branding with ambient light art banner"
+  ],
+  "category": "art-culture",
+  "tags": [
+    "nft",
+    "light-art",
+    "icrc7",
+    "icp",
+    "gallery",
+    "blockchain",
+    "digital-art"
+  ],
+  "last_updated": "2026-04-10T10:14:55.329Z"
+}

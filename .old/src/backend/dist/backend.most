@@ -1,0 +1,48 @@
+// Version: 1.0.0
+type Account__928440765 = {owner : Principal; subaccount : ?Blob};
+type Category__164941945 =
+  {description : Text; id : Nat; name : Text; order : Nat};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type NFTMetadata__335763981 =
+  {
+    attributes : [(Text, Text)];
+    categories : [Nat];
+    description : Text;
+    imageUrl : Text;
+    name : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+actor {
+  stable var _categoriesInitialized : Bool;
+  stable adminPrincipals : [Principal];
+  stable categories :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Category__164941945]];
+      var elementIndex : Nat__490723111
+    };
+  stable collectionDescription : Text;
+  stable collectionName : Text;
+  stable collectionSymbol : Text;
+  stable var nextCategoryId : Nat;
+  stable var nextTokenId : Nat;
+  stable subscribers :
+    {var root : Node__46230540<Text, Int>; var size : Nat__490723111};
+  stable tokenMetadata :
+    {
+      var root : Node__46230540<Nat, NFTMetadata__335763981>;
+      var size : Nat__490723111
+    };
+  stable tokenOwners :
+    {
+      var root : Node__46230540<Nat, Account__928440765>;
+      var size : Nat__490723111
+    }
+};
